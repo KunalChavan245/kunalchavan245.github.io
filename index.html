@@ -1,142 +1,474 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <link rel="icon" href="assets/images/logo.ico" type="image/x-icon">
-  <title>Kunal Chavan | Portfolio</title>
-  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <title>Kunal Chavan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #f9f7f3;
+      --text: #1a1a1a;
+      --muted: #666;
+      --accent: #2a52a0;
+      --border: #ddd;
+      --mono: 'JetBrains Mono', monospace;
+      --serif: 'EB Garamond', Georgia, serif;
+    }
+
+    body {
+      font-family: var(--serif);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 18px;
+      line-height: 1.7;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .wrapper { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+
+    /* ── Nav ── */
+    nav {
+      border-bottom: 1px solid var(--border);
+      padding: 18px 0;
+      position: sticky;
+      top: 0;
+      background: var(--bg);
+      z-index: 10;
+    }
+    nav .wrapper { display: flex; justify-content: space-between; align-items: center; }
+    .nav-name { font-family: var(--mono); font-size: 14px; color: var(--muted); letter-spacing: 0.02em; }
+    .nav-links { display: flex; gap: 24px; list-style: none; }
+    .nav-links a { font-family: var(--mono); font-size: 13px; color: var(--muted); text-decoration: none; }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* ── Header ── */
+    header { padding: 64px 0 48px; border-bottom: 1px solid var(--border); }
+    .header-inner { display: flex; gap: 40px; align-items: flex-start; }
+    .profile-photo {
+      width: 130px; height: 130px; border-radius: 4px; object-fit: cover;
+      border: 1px solid var(--border); flex-shrink: 0; background: #e8e4dd;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--mono); font-size: 11px; color: var(--muted);
+      text-align: center; padding: 8px;
+    }
+    .header-text h1 { font-size: 2rem; font-weight: 500; letter-spacing: -0.01em; line-height: 1.2; }
+    .header-text .title { font-family: var(--mono); font-size: 13px; color: var(--muted); margin-top: 6px; margin-bottom: 16px; }
+    .header-text p { font-size: 1rem; color: #333; }
+    .header-links { margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap; }
+    .header-links a {
+      font-family: var(--mono); font-size: 12px; color: var(--accent);
+      border: 1px solid var(--accent); padding: 4px 10px; border-radius: 2px;
+      text-decoration: none; transition: background 0.15s, color 0.15s;
+    }
+    .header-links a:hover { background: var(--accent); color: #fff; }
+
+    /* ── Sections ── */
+    section { padding: 52px 0; border-bottom: 1px solid var(--border); }
+    h2 { font-size: 0.75rem; font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); margin-bottom: 28px; }
+
+    /* ── About ── */
+    .about-body p { margin-bottom: 14px; font-size: 1rem; }
+    .about-body p:last-child { margin-bottom: 0; }
+    .interests { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag { font-family: var(--mono); font-size: 12px; background: #edeae3; color: #444; padding: 3px 10px; border-radius: 2px; }
+
+    /* ── Experience ── */
+    .exp-list { list-style: none; }
+    .exp-item { padding: 22px 0; border-top: 1px solid var(--border); }
+    .exp-item:first-child { border-top: none; padding-top: 0; }
+    .exp-header { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 2px; }
+    .exp-role { font-size: 1rem; font-weight: 500; }
+    .exp-date { font-family: var(--mono); font-size: 12px; color: var(--muted); white-space: nowrap; }
+    .exp-org { font-family: var(--mono); font-size: 12px; color: var(--accent); margin-bottom: 8px; }
+    .exp-desc { font-size: 0.95rem; color: #333; }
+    .exp-result { margin-top: 6px; font-size: 0.9rem; color: var(--muted); font-style: italic; }
+
+    /* ── Publications ── */
+    .pub-list { list-style: none; }
+    .pub-item { padding: 20px 0; border-top: 1px solid var(--border); }
+    .pub-item:first-child { border-top: none; padding-top: 0; }
+    .pub-title { font-size: 1rem; font-weight: 500; margin-bottom: 4px; }
+    .pub-authors { font-size: 0.9rem; color: var(--muted); margin-bottom: 4px; }
+    .pub-authors strong { color: var(--text); }
+    .pub-venue { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+    .pub-venue .conf { color: var(--accent); }
+    .pub-links { display: flex; gap: 12px; }
+    .pub-links a { font-family: var(--mono); font-size: 12px; color: var(--accent); }
+
+    /* ── Projects ── */
+    .project-list { list-style: none; }
+    .project-item { padding: 20px 0; border-top: 1px solid var(--border); }
+    .project-item:first-child { border-top: none; padding-top: 0; }
+    .project-header { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+    .project-title { font-size: 1rem; font-weight: 500; }
+    .project-status { font-family: var(--mono); font-size: 11px; color: var(--muted); white-space: nowrap; }
+    .project-status.active { color: #2a7a2a; }
+    .project-desc { margin-top: 6px; font-size: 0.95rem; color: #333; }
+    .project-links { margin-top: 8px; display: flex; gap: 12px; }
+    .project-links a { font-family: var(--mono); font-size: 12px; color: var(--accent); }
+    .project-tags { margin-top: 10px; display: flex; gap: 6px; flex-wrap: wrap; }
+
+    /* ── Contact ── */
+    .contact-body p { margin-bottom: 14px; font-size: 1rem; }
+    .contact-grid { margin-top: 24px; display: grid; gap: 10px; }
+    .contact-row { display: flex; gap: 16px; align-items: center; }
+    .contact-label { font-family: var(--mono); font-size: 12px; color: var(--muted); width: 80px; flex-shrink: 0; }
+    .contact-value { font-size: 0.95rem; }
+
+    /* ── Footer ── */
+    footer { padding: 32px 0; text-align: center; }
+    footer p { font-family: var(--mono); font-size: 12px; color: #aaa; }
+
+    @media (max-width: 580px) {
+      .header-inner { flex-direction: column; }
+      .profile-photo { width: 100px; height: 100px; }
+      nav .wrapper { flex-direction: column; gap: 12px; }
+      .exp-header { flex-direction: column; gap: 2px; }
+    }
+  </style>
 </head>
+<body>
 
-<body class="bg-black text-white dark:bg-black dark:text-white transition-colors duration-300 font-sans">
-
-  <!-- Navbar -->
-  <nav class="flex justify-between items-center px-6 md:px-16 py-4 border-b border-gray-700">
-    <h1 class="text-2xl font-bold">
-      <a href="index.html" class="hover:text-yellow-400 transition-transform duration-300 hover:scale-105">Kunal Chavan</a>
-    </h1>
-
-    <!-- Desktop Nav -->
-    <ul class="hidden md:flex space-x-8 text-sm uppercase font-semibold">
-      <li><a href="main-sections/about.html" class="hover:text-yellow-400">About</a></li>
-      <li><a href="main-sections/project.html" class="hover:text-yellow-400">Projects</a></li>
-      <li><a href="main-sections/skills.html" class="hover:text-yellow-400">Skills</a></li>
-      <li><a href="main-sections/research.html" class="hover:text-yellow-400">Research</a></li>
-      <li><a href="main-sections/certification.html" class="hover:text-yellow-400">Certifications</a></li>
-      <li><a href="main-sections/contact.html" class="hover:text-yellow-400">Contact</a></li>
-    </ul>
-
-    <!-- Mobile Hamburger -->
-    <div class="md:hidden">
-      <button id="menu-btn" class="text-yellow-400 text-3xl">&#9776;</button>
+  <!-- NAV -->
+  <nav>
+    <div class="wrapper">
+      <span class="nav-name">kunal chavan</span>
+      <ul class="nav-links">
+        <li><a href="#about">about</a></li>
+        <li><a href="#experience">experience</a></li>
+        <li><a href="#publications">publications</a></li>
+        <li><a href="#projects">projects</a></li>
+        <li><a href="#contact">contact</a></li>
+      </ul>
     </div>
   </nav>
 
-  <!-- Mobile Menu -->
-  <div id="mobile-menu" class="hidden fixed inset-0 bg-black bg-opacity-95 z-50 p-10 flex flex-col space-y-6 text-lg font-semibold text-center">
-    <button id="close-menu" class="text-yellow-400 text-3xl absolute top-5 right-6">&times;</button>
-    <a href="main-sections/about.html" class="hover:text-yellow-400">About</a>
-    <a href="main-sections/project.html" class="hover:text-yellow-400">Projects</a>
-    <a href="main-sections/skills.html" class="hover:text-yellow-400">Skills</a>
-    <a href="main-sections/research.html" class="hover:text-yellow-400">Research</a>
-    <a href="main-sections/certification.html" class="hover:text-yellow-400">Certifications</a>
-    <a href="main-sections/contact.html" class="hover:text-yellow-400">Contact</a>
-  </div>
-
-  <!-- Landing Section -->
-  <section class="flex flex-col md:flex-row items-center justify-between px-6 md:px-16 py-20">
-    <!-- Text -->
-    <div class="w-full md:w-7/12 leading-loose text-lg space-y-6">
-      <h2 class="text-5xl font-extrabold">I build intelligent systems<br> to solve real-world problems.</h2>
-      <p class="text-xl text-gray-300">AI Researcher | Computer Vision & IoT Enthusiast | M.L. Engineer</p>
-      <div class="space-x-4">
-        <a href="main-sections/project.html" class="bg-yellow-400 hover:bg-yellow-300 text-black px-6 py-3 rounded-full font-semibold transition transform hover:scale-110 shadow-lg">View Projects</a>
-        <a href="main-sections/contact.html" class="border border-yellow-400 text-yellow-400 hover:bg-yellow-500 hover:text-black px-6 py-3 rounded-full font-semibold transition transform hover:scale-110 shadow-lg">Let's Connect</a>
-      </div>
-      <div class="flex flex-wrap gap-6 mt-6 text-lg">
-        <a href="https://www.linkedin.com/in/kunal-chavan-008524250/" target="_blank" class="hover:text-yellow-400">🔗 LinkedIn</a>
-        <a href="https://github.com/KunalChavan245" target="_blank" class="hover:text-yellow-400">💻 GitHub</a>
-        <a href="mailto:kunalchavan245@gmail.com" target="_blank" class="hover:text-yellow-400">📧 Gmail</a>
+  <!-- HEADER -->
+  <header>
+    <div class="wrapper">
+      <div class="header-inner">
+        <div class="profile-photo">photo<br>coming<br>soon</div>
+        <div class="header-text">
+          <h1>Kunal Chavan</h1>
+          <p class="title">B.Tech ECE, VIT Vellore &nbsp;·&nbsp; Research Assistant @ MBZUAI &nbsp;·&nbsp; Incoming M.S.</p>
+          <p>
+            I work on <em>vision-language models</em> for geospatial understanding —
+            zero-shot instance segmentation of satellite and aerial imagery.
+            Broader interests include computer vision, multimodal AI, NLP, and edge deployment.
+          </p>
+          <div class="header-links">
+            <a href="mailto:kunalchavan245@gmail.com">Email</a>
+            <a href="https://github.com/KunalChavan245" target="_blank">GitHub</a>
+            <a href="https://linkedin.com/in/Kunalchavan245" target="_blank">LinkedIn</a>
+            <a href="https://kunalchavan245.github.io" target="_blank">Portfolio</a>
+            <a href="Kunal_Chavan_CV.pdf" target="_blank">CV</a>
+          </div>
+        </div>
       </div>
     </div>
+  </header>
 
-    <!-- Image -->
-    <div class="mt-10 md:mt-0 md:w-1/2 flex justify-center md:justify-end">
-      <img src="asset/images.jpeg" alt="Kunal Chavan" class="w-full md:w-[40rem] max-h-[60vh] object-cover rounded-2xl shadow-xl hover:scale-105 transition duration-250">
-    </div>
-  </section>
-
-  <!-- Scroll Arrow -->
-  <div class="flex justify-center animate-bounce mb-8">
-    <a href="#explore" id="scrollDown" class="text-yellow-500 text-3xl hover:scale-110 transition-transform">↓</a>
-  </div>
-
-  <!-- Section Cards -->
-  <section id="explore" class="px-6 md:px-16 py-20">
-    <h2 class="text-3xl font-bold mb-8 text-center text-yellow-400">Explore My Sections</h2>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-
-      <!-- About -->
-      <div class="bg-red-200 p-6 rounded-xl text-black text-center shadow-xl hover:scale-105 transition duration-300">
-        <h3 class="text-4xl font-bold">About Me</h3>
-        <p class="text-sm mt-4">Learn about my academic background and interests.</p>
-        <a href="main-sections/about.html" class="mt-4 inline-block font-semibold hover:underline">View Page</a>
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrapper">
+      <h2>About</h2>
+      <div class="about-body">
+        <p>
+          I recently completed my B.Tech in Electronics and Communication Engineering from
+          <em>Vellore Institute of Technology</em> (GPA: 8.29) and am preparing to begin
+          graduate studies. I am currently a Research Assistant at the
+          <em>Mohamed Bin Zayed University of Artificial Intelligence (MBZUAI)</em>,
+          where I am building Tera-SAM — an automated agentic segmentation pipeline leveraging
+          SAM3 and vision-language models for zero-shot instance segmentation across
+          heterogeneous geospatial sensor modalities including Gaofen-7 and SpaceNet.
+        </p>
+        <p>
+          Previously I have interned at IIT Guwahati (image restoration for weather-degraded
+          imagery), the National University of Singapore (IoT anomaly detection with ensemble ML),
+          IIT Dharwad (edge deployment on NVIDIA Jetson Nano), and VIT (edge computer vision systems
+          for real-time surveillance). I enjoy working at the intersection of research and systems —
+          building models that are both principled and deployable on real hardware.
+        </p>
+        <p>
+          I am open to research collaborations and always glad to discuss multimodal AI,
+          remote sensing, or edge ML. Feel free to reach out.
+        </p>
       </div>
-
-      <!-- Projects -->
-      <div class="bg-blue-200 p-6 rounded-xl text-black text-center shadow-xl hover:scale-105 transition duration-300">
-        <h3 class="text-4xl font-bold">Projects</h3>
-        <p class="text-sm mt-4">See my AI, CV, and IoT projects.</p>
-        <a href="main-sections/project.html" class="mt-4 inline-block font-semibold hover:underline">View Page</a>
+      <div class="interests">
+        <span class="tag">Vision-Language Models</span>
+        <span class="tag">Geospatial Segmentation</span>
+        <span class="tag">Remote Sensing</span>
+        <span class="tag">Computer Vision</span>
+        <span class="tag">Multimodal Learning</span>
+        <span class="tag">NLP</span>
+        <span class="tag">Edge Deployment</span>
+        <span class="tag">Agentic AI</span>
       </div>
-
-      <!-- Skills -->
-      <div class="bg-gray-100 p-6 rounded-xl text-black text-center shadow-xl hover:scale-105 transition duration-300">
-        <h3 class="text-4xl font-bold">Skills</h3>
-        <p class="text-sm mt-4">Explore the tools and tech I work with.</p>
-        <a href="main-sections/skills.html" class="mt-4 inline-block font-semibold hover:underline">View Page</a>
-      </div>
-
-      <!-- Research -->
-      <div class="bg-red-500 p-6 rounded-xl text-black text-center shadow-xl hover:scale-105 transition duration-300">
-        <h3 class="text-4xl font-bold">Research</h3>
-        <p class="text-sm mt-4">Check out my IEEE and academic publications.</p>
-        <a href="main-sections/research.html" class="mt-4 inline-block font-semibold hover:underline">View Page</a>
-      </div>
-
-      <!-- Certifications -->
-      <div class="bg-yellow-400 p-6 rounded-xl text-black text-center shadow-xl hover:scale-105 transition duration-300">
-        <h3 class="text-4xl font-bold">Certifications</h3>
-        <p class="text-sm mt-4">Explore my credentials and badges.</p>
-        <a href="main-sections/certification.html" class="mt-4 inline-block font-semibold hover:underline">View Page</a>
-      </div>
-
-      <!-- Contact -->
-      <div class="bg-yellow-600 p-6 rounded-xl text-black text-center shadow-xl hover:scale-105 transition duration-300">
-        <h3 class="text-4xl font-bold">Contact</h3>
-        <p class="text-sm mt-4">Let’s collaborate or connect!</p>
-        <a href="main-sections/contact.html" class="mt-4 inline-block font-semibold hover:underline">View Page</a>
-      </div>
-
     </div>
   </section>
 
-  <!-- Scripts -->
-  <script>
-    document.getElementById('menu-btn').addEventListener('click', () => {
-      document.getElementById('mobile-menu').classList.remove('hidden');
-    });
-    document.getElementById('close-menu').addEventListener('click', () => {
-      document.getElementById('mobile-menu').classList.add('hidden');
-    });
-    document.getElementById('scrollDown').addEventListener('click', () => {
-      window.scrollBy({ top: window.innerHeight, behavior: 'smooth' });
-    });
-  </script>
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="wrapper">
+      <h2>Experience</h2>
+      <ul class="exp-list">
 
-  <!-- Footer -->
-  <footer class="bg-black text-white py-8 mt-16 text-center">
-    <p>&copy; 2025 Kunal Chavan. All rights reserved.</p>
+        <li class="exp-item">
+          <div class="exp-header">
+            <span class="exp-role">Research Assistant</span>
+            <span class="exp-date">Dec 2025 – Ongoing</span>
+          </div>
+          <div class="exp-org">Mohamed Bin Zayed University of Artificial Intelligence (MBZUAI) &nbsp;·&nbsp; Remote</div>
+          <p class="exp-desc">
+            Architecting Tera-SAM — an automated agentic pipeline using SAM3 and VLMs for
+            zero-shot instance segmentation across heterogeneous sensor modalities (Gaofen-7, SpaceNet).
+            Employs geometric and natural language prompt engineering; built end-to-end
+            raster-to-vector alignment workflows with rasterio and geopandas.
+          </p>
+          <p class="exp-result">&#9656; High-fidelity building mask generation without fine-tuning; superior zero-shot transferability across multi-spectral datasets demonstrated via mIoU metrics.</p>
+        </li>
+
+        <li class="exp-item">
+          <div class="exp-header">
+            <span class="exp-role">Research Intern</span>
+            <span class="exp-date">May 2025 – Sep 2025</span>
+          </div>
+          <div class="exp-org">Indian Institute of Technology, Guwahati &nbsp;·&nbsp; Guwahati, India</div>
+          <p class="exp-desc">
+            Image restoration for weather-degraded images, implementing a novel method to enhance
+            quality while optimizing computational efficiency.
+          </p>
+          <p class="exp-result">&#9656; Improved PSNR and SSIM by 5% over baseline while reducing resource requirements.</p>
+        </li>
+
+        <li class="exp-item">
+          <div class="exp-header">
+            <span class="exp-role">Research Intern</span>
+            <span class="exp-date">Jan 2024 – Aug 2024</span>
+          </div>
+          <div class="exp-org">National University of Singapore &nbsp;·&nbsp; Remote</div>
+          <p class="exp-desc">
+            Advanced anomaly detection using ML and ensemble techniques to identify security
+            threats in IoT devices.
+          </p>
+          <p class="exp-result">&#9656; 0.952 accuracy in threat classification; 15% higher detection rate and 50% lower inference time vs. deep learning baselines.</p>
+        </li>
+
+        <li class="exp-item">
+          <div class="exp-header">
+            <span class="exp-role">Research Intern</span>
+            <span class="exp-date">Jun 2024 – Jul 2024</span>
+          </div>
+          <div class="exp-org">Indian Institute of Technology, Dharwad &nbsp;·&nbsp; Dharwad, India</div>
+          <p class="exp-desc">
+            Object detection and distance tracking on NVIDIA Jetson Nano with YOLOv8.
+            Integrated flash-attn for vision-language model experimentation on edge hardware.
+          </p>
+        </li>
+
+        <li class="exp-item">
+          <div class="exp-header">
+            <span class="exp-role">Computer Vision Intern</span>
+            <span class="exp-date">Mar 2024 – Jun 2024</span>
+          </div>
+          <div class="exp-org">Vellore Institute of Technology &nbsp;·&nbsp; Vellore, India</div>
+          <p class="exp-desc">
+            Edge CV system for reliable object detection in daylight and low-illumination environments.
+          </p>
+          <p class="exp-result">&#9656; Real-time detection under varying lighting, identifying key objects within 0.5 seconds for surveillance and autonomous applications.</p>
+        </li>
+
+        <li class="exp-item">
+          <div class="exp-header">
+            <span class="exp-role">Data Science Intern</span>
+            <span class="exp-date">Sep 2023 – Nov 2023</span>
+          </div>
+          <div class="exp-org">Quick Heal Technologies &nbsp;·&nbsp; Pune, India</div>
+          <p class="exp-desc">
+            ML methods for high-cardinality categorical features in actuarial applications;
+            supported data analysis and model development aligned with a published paper.
+          </p>
+        </li>
+
+      </ul>
+    </div>
+  </section>
+
+  <!-- PUBLICATIONS -->
+  <section id="publications">
+    <div class="wrapper">
+      <h2>Publications</h2>
+      <ul class="pub-list">
+
+        <li class="pub-item">
+          <div class="pub-title">AIoT Enhanced Night Vision Object Detection for Vehicle Safety Using Transfer Learning on Raspberry Pi 5</div>
+          <div class="pub-authors"><strong>Kunal Chavan</strong> et al.</div>
+          <div class="pub-venue"><span class="conf">NETAPPS 2024</span> &nbsp;·&nbsp; IEEE Xplore &nbsp;·&nbsp; Kuala Lumpur, Malaysia</div>
+          <div class="pub-links"><a href="#" target="_blank">[IEEE Xplore]</a></div>
+        </li>
+
+        <li class="pub-item">
+          <div class="pub-title">Optimizing IoT Security: A Machine Learning Pipeline for Fast and Accurate Intrusion Detection</div>
+          <div class="pub-authors"><strong>Kunal Chavan</strong> et al.</div>
+          <div class="pub-venue"><span class="conf">NETAPPS 2024</span> &nbsp;·&nbsp; IEEE Xplore &nbsp;·&nbsp; Kuala Lumpur, Malaysia</div>
+          <div class="pub-links"><a href="#" target="_blank">[IEEE Xplore]</a></div>
+        </li>
+
+        <li class="pub-item">
+          <div class="pub-title">VocalEyes: Enhancing Environmental Perception for the Visually Impaired through Vision-Language Models and Distance-Aware Object Detection</div>
+          <div class="pub-authors"><strong>Kunal Chavan</strong> et al.</div>
+          <div class="pub-venue"><span class="conf">ICEI 2024</span> &nbsp;·&nbsp; IIT Dharwad &nbsp;·&nbsp; IEEE Access</div>
+          <div class="pub-links"><a href="#" target="_blank">[IEEE Access]</a></div>
+        </li>
+
+        <li class="pub-item">
+          <div class="pub-title">NoiseFed: Augmentation-Enhanced Federated Learning for Resilient Breast Cancer Detection</div>
+          <div class="pub-authors"><strong>Kunal Chavan</strong> et al.</div>
+          <div class="pub-venue">Preprint &nbsp;·&nbsp; 2024</div>
+          <div class="pub-links"><a href="#" target="_blank">[Preprint]</a></div>
+        </li>
+
+      </ul>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="wrapper">
+      <h2>Projects &amp; Research</h2>
+      <ul class="project-list">
+
+        <li class="project-item">
+          <div class="project-header">
+            <span class="project-title">TerraSAM Agent — Agentic Segmentation Pipeline for Geospatial Imagery</span>
+            <span class="project-status active">● ongoing</span>
+          </div>
+          <p class="project-desc">
+            Agentic segmentation pipeline for satellite and aerial imagery using SAM3 as the mask
+            generator and a VLM agent to iteratively refine prompts (points/boxes) based on
+            segmentation errors. Includes automatic hard-case discovery and refinement loops for
+            thin structures (roads), low-contrast regions, and cluttered scenes.
+            Evaluated using IoU/Dice and qualitative failure-case analysis.
+          </p>
+          <div class="project-links">
+            <a href="https://github.com/KunalChavan245" target="_blank">[GitHub]</a>
+          </div>
+          <div class="project-tags">
+            <span class="tag">SAM3</span><span class="tag">VLM</span>
+            <span class="tag">Geospatial</span><span class="tag">Agentic AI</span>
+          </div>
+        </li>
+
+        <li class="project-item">
+          <div class="project-header">
+            <span class="project-title">DarkRoad IoT Guardian — Nighttime Edge Perception for Vehicle Safety</span>
+            <span class="project-status">○ completed</span>
+          </div>
+          <p class="project-desc">
+            Raspberry Pi 5–based edge perception module using YOLOv5–v8 for nighttime vehicle
+            detection, ranging, and driver alerts. Measures distances via Vision Eye and
+            preemptively alerts drivers or adjusts autonomous vehicle trajectories.
+          </p>
+          <div class="project-links">
+            <a href="https://github.com/KunalChavan245" target="_blank">[GitHub]</a>
+          </div>
+          <div class="project-tags">
+            <span class="tag">YOLOv8</span><span class="tag">Raspberry Pi 5</span>
+            <span class="tag">Edge CV</span><span class="tag">IoT</span>
+          </div>
+        </li>
+
+        <li class="project-item">
+          <div class="project-header">
+            <span class="project-title">NetSentry IoT — ML-Driven Network Anomaly Detection</span>
+            <span class="project-status">○ completed</span>
+          </div>
+          <p class="project-desc">
+            Real-time intrusion detection and prevention for IoT networks using ML and ensemble
+            learning. Achieves 0.95 accuracy and reduces inference time by 50% compared to
+            deep learning baselines.
+          </p>
+          <div class="project-links">
+            <a href="https://github.com/KunalChavan245" target="_blank">[GitHub]</a>
+          </div>
+          <div class="project-tags">
+            <span class="tag">Anomaly Detection</span><span class="tag">Ensemble ML</span>
+            <span class="tag">IoT Security</span>
+          </div>
+        </li>
+
+        <li class="project-item">
+          <div class="project-header">
+            <span class="project-title">VocalEyes — Assistive Vision System for the Visually Impaired</span>
+            <span class="project-status">○ completed</span>
+          </div>
+          <p class="project-desc">
+            Real-time system using YOLO for object detection, eye-vision tracking for distance
+            estimation, and a fine-tuned Florence-2 model on NVIDIA Jetson Orin Nano for
+            low-latency audio descriptions of surroundings.
+          </p>
+          <div class="project-links">
+            <a href="https://github.com/KunalChavan245" target="_blank">[GitHub]</a>
+          </div>
+          <div class="project-tags">
+            <span class="tag">Florence-2</span><span class="tag">YOLO</span>
+            <span class="tag">Jetson Orin</span><span class="tag">Assistive Tech</span>
+          </div>
+        </li>
+
+      </ul>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrapper">
+      <h2>Contact</h2>
+      <div class="contact-body">
+        <p>
+          I am happy to discuss research, potential collaborations, or just chat about
+          vision-language models, geospatial AI, or edge deployment.
+          The best way to reach me is by email.
+        </p>
+        <div class="contact-grid">
+          <div class="contact-row">
+            <span class="contact-label">email</span>
+            <span class="contact-value"><a href="mailto:kunalchavan245@gmail.com">kunalchavan245@gmail.com</a></span>
+          </div>
+          <div class="contact-row">
+            <span class="contact-label">github</span>
+            <span class="contact-value"><a href="https://github.com/KunalChavan245" target="_blank">github.com/KunalChavan245</a></span>
+          </div>
+          <div class="contact-row">
+            <span class="contact-label">linkedin</span>
+            <span class="contact-value"><a href="https://linkedin.com/in/Kunalchavan245" target="_blank">linkedin.com/in/Kunalchavan245</a></span>
+          </div>
+          <div class="contact-row">
+            <span class="contact-label">phone</span>
+            <span class="contact-value">+91-9610006458</span>
+          </div>
+          <div class="contact-row">
+            <span class="contact-label">location</span>
+            <span class="contact-value">Solapur, Maharashtra, India</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="wrapper">
+      <p>Kunal Chavan &nbsp;·&nbsp; Last updated February 2026 &nbsp;·&nbsp; <a href="Kunal_Chavan_CV.pdf">CV</a></p>
+    </div>
   </footer>
+
 </body>
 </html>
