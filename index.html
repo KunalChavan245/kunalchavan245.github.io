@@ -369,6 +369,30 @@
 
         <li class="project-item">
           <div class="project-header">
+            <span class="project-title">Code LLM from Scratch — Pretraining a 110M-Parameter Python Model</span>
+            <span class="project-status">○ completed</span>
+          </div>
+          <p class="project-desc">
+            GPT-style language model for Python built from scratch in plain PyTorch: data cleaning
+            and deduplication, BPE tokenizer, model, multi-GPU training loop, supervised fine-tuning,
+            GRPO reinforcement learning, and evaluation. Pretrained on 5B tokens across 8 RTX 4090s.
+            The final model solves 12.9% of HumanEval problems on the first try (pass@1), against
+            3.5% for the same-size CodeParrot-small and 7.8% for the larger TinyStarCoder in the same
+            test setup. Also tested whether scaling laws fitted on 8 small runs could predict the main
+            run's loss: they were too optimistic (0.78–0.81 predicted, 1.37 actual).
+          </p>
+          <div class="project-links">
+            <a href="https://huggingface.co/kingofcurses007/code-llm-110m" target="_blank">[Model weights]</a>
+          </div>
+          <div class="project-tags">
+            <span class="tag">PyTorch</span><span class="tag">LLM Pretraining</span>
+            <span class="tag">Distributed Training</span><span class="tag">GRPO</span>
+            <span class="tag">Scaling Laws</span>
+          </div>
+        </li>
+
+        <li class="project-item">
+          <div class="project-header">
             <span class="project-title">TerraSAM Agent — Agentic Segmentation Pipeline for Geospatial Imagery</span>
             <span class="project-status active">● ongoing</span>
           </div>
