@@ -347,6 +347,28 @@
 
         <li class="project-item">
           <div class="project-header">
+            <span class="project-title">PoseTax — Honest Evaluation of Few-View 3D Reconstruction</span>
+            <span class="project-status active">● ongoing</span>
+          </div>
+          <p class="project-desc">
+            Few-view 3D Gaussian Splatting benchmarks usually take camera poses from COLMAP run on all
+            images of a scene, including the held-out test views. In 4,244 training runs on LLFF,
+            Mip-NeRF 360 and DTU, I replaced them with poses estimated from the training photos alone
+            (VGGT, Depth Anything 3, MASt3R) while keeping everything else matched. Honest poses cost
+            up to 3.07 dB PSNR, a cost that grows with the number of views, and refining the training
+            poses recovers about two thirds of it. Preprint submitted to arXiv; full paper in preparation.
+          </p>
+          <div class="project-links">
+            <a href="https://github.com/KunalChavan245/3D-scene-reconstruction-from-few-images" target="_blank">[GitHub]</a>
+          </div>
+          <div class="project-tags">
+            <span class="tag">3D Gaussian Splatting</span><span class="tag">Novel View Synthesis</span>
+            <span class="tag">Camera Pose Estimation</span><span class="tag">PyTorch</span>
+          </div>
+        </li>
+
+        <li class="project-item">
+          <div class="project-header">
             <span class="project-title">TerraSAM Agent — Agentic Segmentation Pipeline for Geospatial Imagery</span>
             <span class="project-status active">● ongoing</span>
           </div>
@@ -466,7 +488,7 @@
   <!-- FOOTER -->
   <footer>
     <div class="wrapper">
-      <p>Kunal Chavan &nbsp;·&nbsp; Last updated February 2026 &nbsp;·&nbsp; <a href="Kunal_Chavan_CV.pdf">CV</a></p>
+      <p>Kunal Chavan &nbsp;·&nbsp; Last updated December 2026 &nbsp;·&nbsp; <a href="Kunal_Chavan_CV.pdf">CV</a></p>
     </div>
   </footer>
 
